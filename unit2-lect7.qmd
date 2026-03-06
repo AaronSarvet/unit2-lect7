@@ -1,0 +1,284 @@
+---
+title: "Directed Acyclic Graphs (continued)"
+
+format:
+  revealjs:
+    slide-level: 2
+    incremental: true
+    slide-number: true
+    controls: true
+    autoScale: true
+    minScale: 0.6
+    maxScale: 1.0
+    center: false
+    margin: 0.05
+    css: styles.css
+
+    html-math-method:
+      method: mathjax
+      url: https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
+
+    mathjax:
+      macros:
+        independent: "\\perp\\!\\!\\perp"
+---
+
+## Agenda
+
+- Review DAGs and structural equation models
+- Present important results on causal graphs: Markov factorization and d-separation. 
+- Use these results to study examples.  
+
+
+## Review
+
+What is a DAG?
+
+  - a collection of nodes
+  - a collection of edges (single-headed arrows)
+  - no cycles
+  
+![](images/DAG2.png){width="32%"}
+
+## Review
+
+What is an NPSEM?
+
+  - a collection of variables
+  - a collection of structural equations
+  - a collection of error terms
+  
+$$\begin{align}
+        L & = f_L (U_L) \nonumber \\
+        A & = f_A (L,U_A) \nonumber \\
+        Y & = f_Y (A,L,U_Y) 
+\end{align}$$
+
+## Review
+
+NPSEMs and potential outcomes:
+ - potential outcomes defined by "interventions" on the structural equations
+ - all other parts of the system (error terms, other structural equations are unchanged)
+ 
+ $$\begin{align}
+        L & = f_L (U_L) \nonumber \\
+        A^a & = a \nonumber \\
+        Y^a & = f_Y (a,L,U_Y) 
+\end{align}$$
+ 
+
+## Review
+
+How are DAGs and NSPEMs connected?
+
+ - nodes in the DAG $\equiv$ variables in NPSEM
+ - arrows in the DAG $\equiv$ inputs to the structural equations
+
+## Review
+
+![](images/DAG2.png){height="32%"}
+
+$$\begin{align}
+        L & = f_L (U_L) \nonumber \\
+        A & = f_A (L,U_A) \nonumber \\
+        Y & = f_Y (A,L,U_Y) 
+\end{align}$$
+
+
+## Review
+
+NPSEMs for causal inference:
+
+- NPSEM-IE: error terms are mutually independent
+  - akin to no-unmeasured confounding **on the graph**
+  - remember, NPSEM-IE models can (and almost always will) include variables not measured in the dataset
+
+## Review
+
+
+An algorithm for translating substantive knowledge into an NPSEM, for the purposes of learning $\mathbb{E}[Y^a]$:
+
+- **Step 1.** Initialize an NPSEM with a simple DAG with only two variables: treatment and outcome. 
+- **Step 2.**  Add variables to the graph that are common causes of the exposure and outcome
+- **Step 3.** Add variables to the graph that are common causes of any two variables that exist on the graph after the previous step.
+- **Step 4.** Repeat step 3 until it is impossible to add more variables to the graph
+
+## Review
+
+![](images/exDAG.png){height="100%"}
+
+## DAG nomenclature
+
+![](images/DAG1.png){height="100%"}
+
+
+## DAG nomenclature
+
+::: {.definition data-title="Path"}
+A sequence of nodes connected by edges (regardless of edge orientation).
+:::
+
+Example: $V_1 \rightarrow V_2 \leftarrow V_3 \leftarrow V_4 \rightarrow V_5$
+
+
+
+## DAG nomenclature
+
+::: {.definition data-title="Directed path"}
+A sequence of nodes of the form $V_1 \rightarrow V_2 \rightarrow \cdots \rightarrow V_k$.
+:::
+
+Example: $V_1 \rightarrow V_2 \rightarrow V_3 \rightarrow V_4 \rightarrow V_5$
+
+
+## DAG nomenclature
+
+::: {.definition data-title="Chain"}
+A triplet of nodes of the form $V_1 \rightarrow V_2 \rightarrow V_3$.
+:::
+
+::: {.definition data-title="Fork"}
+A triplet of nodes of the form $V_1 \leftarrow V_2 \rightarrow V_3$.
+:::
+
+::: {.definition data-title="Collider"}
+A triplet of nodes of the form $V_1 \rightarrow V_2 \leftarrow V_3$.
+:::
+
+## DAG nomenclature
+
+::: {.definition data-title="Backdoor path"}
+A backdoor path between two nodes $V_i$ and $V_j$ is a trail that starts in $V_i$ and ends in $V_j$; and with initial edge being an arrow pointing into $V_i$
+:::
+
+## DAG nomenclature
+
+::: {.definition data-title="A path d-separated by node-set B"}
+A path between nodes $A$ and $Y$ in a DAG is said to be d-separated or **blocked** by a set of nodes $B$ if and only if:
+
+- The path contains one or more **colliders** and for at least one collider, neither itself **or its any of its descendants** are in $B$
+- The path contains a fork or a chain whose vertex is in $B$
+:::
+
+## DAG nomenclature
+
+::: {.definition data-title="Two nodes d-separated by node-set B"}
+Two node(-sets) $A$ and $Y$ in a DAG  are said to be d-separated or blocked by a set of nodes $B$  if and only if all paths between $A$ and $Y$ in are d-separated by $B$. Nodes that are not D-separated given $B$ are said to be unblocked or d-connected given $B$.
+:::
+
+We denote such d-separation by $A \perp Y \mid B$.
+
+
+## Statistical DAGs
+
+- Now we have a notion of DAGs as an NPSEM
+- We have learned a set of descriptive features of DAGs
+  - parents, forks, chains, colliders, paths, backdoor paths, d-separated paths, d-separated nodes
+- Now we will establish a DAG as a type of statistical model and connect it to NPSEMs
+
+## Statistical DAGs
+Recall our understanding of a statistical model: a collection of laws(or joint distributions) $P$, often defined by a set of conditions that the laws must satisfy:
+
+ - e.g. exchangeability, positivity, consistency
+   - $Y^{a} \perp A \mid L$ for all $a$
+   - $P(A=a \mid L=l)>0$ for all $a$, $l$
+   - $P(Y^a=Y \mid A=a)=1$ for all $a$
+
+
+## Statistical DAGs
+
+Consider a DAG with nodes $V = (V_1, \dots, V_m)$:
+
+::: {.definition data-title="Bayesian network"}
+A Bayesian Network with respect to a DAG with nodes $V = (V_1, \dots, V_m)$ is a **statistical model** for $V$ specifying that the law of $V$ belongs to the collection of laws satisfying the Markov factorisation
+$$\begin{align*}
+    p(v) = \prod_{j=1}^m p(v_j \mid pa_j).
+\end{align*}$$
+:::
+
+## Statistical DAGs
+
+Examples
+
+
+## Statistical DAGs
+
+Second most-important result! 
+
+
+::: {.definition data-title="Soundness of d-separation"}
+Suppose DAG represents a Bayesian network. Then  the d-separation $V_i \perp V_k \mid Z$ implies the \textit{statistical} independence
+$V_i \perp V_k \mid Z$ for any law $P$ in the Bayesian network. 
+:::
+
+## Statistical DAGs
+
+Examples
+
+
+## Statistical DAGs
+
+THE most important result:
+
+::: {.definition data-title="NPSEM-IEs are Bayesian networks"}
+Consider a DAG representing an NPSEM-IE. Data generated from that NPSEM-IE follows a law $P$ satisfying the conditions of the Bayesian network represented by that DAG.
+:::
+
+Take-home: NPSEM-IEs induce statistical independences that can be represented by the d-separations on the DAG.
+
+
+## Using DAGs to infer causation
+
+Rules of thumb:
+
+- Open directed paths represent causal associations
+- Open non-directed paths represent non-causal assocations
+
+
+## Revisiting examples 
+Does the inverse association between race and death penalty sentencing in murder cases reflect reverse racism?
+
+- Social stratification causes causes defendant race and victim race to be correlated
+- victim race influences sentencing decisions
+- **Why does controlling for victim race eliminate bias?**
+
+## Revisiting examples
+Does the positive association between cholecystic disease and diabetes reflect a causal effect of excess bile on diabetes incidence?
+
+- Cholecystic disease causes hospitalization
+- Diabetes causes hospitalization
+- **Why does controlling for hospitalization induce bias?**
+
+
+## Revisiting examples
+
+Does the absence of association between hormone replacement therapy (HRT) and endometrial cancer detection after adjusting for uterine bleeding reflect the absence of a causal effect of HRT on endometrial cancer?
+
+- HRT causes uterine bleeding
+- Endometrial cancer causes uterine bleeding
+- **Why does controlling for uterine bleeding induce bias?**
+
+## Revisiting examples
+
+Does the association between SSRI use and lung cancer after adjusting for coronary artery disease history reflect a causal effect of SSRI on lung cancer?
+
+- Depression causes SSRI use and coronary artery disease
+- Smoking causes coronary artery disease and lung cancer
+- **Why does controlling for coronary artery disease induce bias?**
+
+
+## Using DAGs to infer causation
+
+The backdoor theorem:
+
+- Consider a DAG representing an NPSEM-IE.
+- Divide the nodes in the DAG into treatment $A$, outcome $Y$, covariates $L$ and the remaining variables (possibly unmeasured).
+- Suppose there are no paths from $A$ into $L$.
+- Suppose $L$ blocks all backdoor paths from $A$ to $Y$.
+- Suppose positivity holds.
+- Then, 
+$$\begin{align*}
+ P ( Y^a = y, L = l) = P (Y = y \mid A=a, L=l) P(L = l)   
+\end{align*}$$
+
+

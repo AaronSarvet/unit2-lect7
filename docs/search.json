@@ -1,0 +1,205 @@
+[
+  {
+    "objectID": "unit2-lect7.html#agenda",
+    "href": "unit2-lect7.html#agenda",
+    "title": "Directed Acyclic Graphs (continued)",
+    "section": "Agenda",
+    "text": "Agenda\n\nReview DAGs and structural equation models\nPresent important results on causal graphs: Markov factorization and d-separation.\nUse these results to study examples."
+  },
+  {
+    "objectID": "unit2-lect7.html#review",
+    "href": "unit2-lect7.html#review",
+    "title": "Directed Acyclic Graphs (continued)",
+    "section": "Review",
+    "text": "Review\nWhat is a DAG?\n\na collection of nodes\na collection of edges (single-headed arrows)\nno cycles"
+  },
+  {
+    "objectID": "unit2-lect7.html#review-1",
+    "href": "unit2-lect7.html#review-1",
+    "title": "Directed Acyclic Graphs (continued)",
+    "section": "Review",
+    "text": "Review\nWhat is an NPSEM?\n\na collection of variables\na collection of structural equations\na collection of error terms\n\n\\[\\begin{align}\n        L & = f_L (U_L) \\nonumber \\\\\n        A & = f_A (L,U_A) \\nonumber \\\\\n        Y & = f_Y (A,L,U_Y)\n\\end{align}\\]"
+  },
+  {
+    "objectID": "unit2-lect7.html#review-2",
+    "href": "unit2-lect7.html#review-2",
+    "title": "Directed Acyclic Graphs (continued)",
+    "section": "Review",
+    "text": "Review\nNPSEMs and potential outcomes: - potential outcomes defined by “interventions” on the structural equations - all other parts of the system (error terms, other structural equations are unchanged)\n\\[\\begin{align}\n        L & = f_L (U_L) \\nonumber \\\\\n        A^a & = a \\nonumber \\\\\n        Y^a & = f_Y (a,L,U_Y)\n\\end{align}\\]"
+  },
+  {
+    "objectID": "unit2-lect7.html#review-3",
+    "href": "unit2-lect7.html#review-3",
+    "title": "Directed Acyclic Graphs (continued)",
+    "section": "Review",
+    "text": "Review\nHow are DAGs and NSPEMs connected?\n\nnodes in the DAG \\(\\equiv\\) variables in NPSEM\narrows in the DAG \\(\\equiv\\) inputs to the structural equations"
+  },
+  {
+    "objectID": "unit2-lect7.html#review-4",
+    "href": "unit2-lect7.html#review-4",
+    "title": "Directed Acyclic Graphs (continued)",
+    "section": "Review",
+    "text": "Review\n\n\\[\\begin{align}\n        L & = f_L (U_L) \\nonumber \\\\\n        A & = f_A (L,U_A) \\nonumber \\\\\n        Y & = f_Y (A,L,U_Y)\n\\end{align}\\]"
+  },
+  {
+    "objectID": "unit2-lect7.html#review-5",
+    "href": "unit2-lect7.html#review-5",
+    "title": "Directed Acyclic Graphs (continued)",
+    "section": "Review",
+    "text": "Review\nNPSEMs for causal inference:\n\nNPSEM-IE: error terms are mutually independent\n\nakin to no-unmeasured confounding on the graph\nremember, NPSEM-IE models can (and almost always will) include variables not measured in the dataset"
+  },
+  {
+    "objectID": "unit2-lect7.html#review-6",
+    "href": "unit2-lect7.html#review-6",
+    "title": "Directed Acyclic Graphs (continued)",
+    "section": "Review",
+    "text": "Review\nAn algorithm for translating substantive knowledge into an NPSEM, for the purposes of learning \\(\\mathbb{E}[Y^a]\\):\n\nStep 1. Initialize an NPSEM with a simple DAG with only two variables: treatment and outcome.\nStep 2. Add variables to the graph that are common causes of the exposure and outcome\nStep 3. Add variables to the graph that are common causes of any two variables that exist on the graph after the previous step.\nStep 4. Repeat step 3 until it is impossible to add more variables to the graph"
+  },
+  {
+    "objectID": "unit2-lect7.html#review-7",
+    "href": "unit2-lect7.html#review-7",
+    "title": "Directed Acyclic Graphs (continued)",
+    "section": "Review",
+    "text": "Review"
+  },
+  {
+    "objectID": "unit2-lect7.html#dag-nomenclature",
+    "href": "unit2-lect7.html#dag-nomenclature",
+    "title": "Directed Acyclic Graphs (continued)",
+    "section": "DAG nomenclature",
+    "text": "DAG nomenclature"
+  },
+  {
+    "objectID": "unit2-lect7.html#dag-nomenclature-1",
+    "href": "unit2-lect7.html#dag-nomenclature-1",
+    "title": "Directed Acyclic Graphs (continued)",
+    "section": "DAG nomenclature",
+    "text": "DAG nomenclature\n\nA sequence of nodes connected by edges (regardless of edge orientation).\n\nExample: \\(V_1 \\rightarrow V_2 \\leftarrow V_3 \\leftarrow V_4 \\rightarrow V_5\\)"
+  },
+  {
+    "objectID": "unit2-lect7.html#dag-nomenclature-2",
+    "href": "unit2-lect7.html#dag-nomenclature-2",
+    "title": "Directed Acyclic Graphs (continued)",
+    "section": "DAG nomenclature",
+    "text": "DAG nomenclature\n\nA sequence of nodes of the form \\(V_1 \\rightarrow V_2 \\rightarrow \\cdots \\rightarrow V_k\\).\n\nExample: \\(V_1 \\rightarrow V_2 \\rightarrow V_3 \\rightarrow V_4 \\rightarrow V_5\\)"
+  },
+  {
+    "objectID": "unit2-lect7.html#dag-nomenclature-3",
+    "href": "unit2-lect7.html#dag-nomenclature-3",
+    "title": "Directed Acyclic Graphs (continued)",
+    "section": "DAG nomenclature",
+    "text": "DAG nomenclature\n\nA triplet of nodes of the form \\(V_1 \\rightarrow V_2 \\rightarrow V_3\\).\n\n\nA triplet of nodes of the form \\(V_1 \\leftarrow V_2 \\rightarrow V_3\\).\n\n\nA triplet of nodes of the form \\(V_1 \\rightarrow V_2 \\leftarrow V_3\\)."
+  },
+  {
+    "objectID": "unit2-lect7.html#dag-nomenclature-4",
+    "href": "unit2-lect7.html#dag-nomenclature-4",
+    "title": "Directed Acyclic Graphs (continued)",
+    "section": "DAG nomenclature",
+    "text": "DAG nomenclature\n\nA backdoor path between two nodes \\(V_i\\) and \\(V_j\\) is a trail that starts in \\(V_i\\) and ends in \\(V_j\\); and with initial edge being an arrow pointing into \\(V_i\\)"
+  },
+  {
+    "objectID": "unit2-lect7.html#dag-nomenclature-5",
+    "href": "unit2-lect7.html#dag-nomenclature-5",
+    "title": "Directed Acyclic Graphs (continued)",
+    "section": "DAG nomenclature",
+    "text": "DAG nomenclature\n\nA path between nodes \\(A\\) and \\(Y\\) in a DAG is said to be d-separated or blocked by a set of nodes \\(B\\) if and only if:\n\nThe path contains one or more colliders and for at least one collider, neither itself or its any of its descendants are in \\(B\\)\nThe path contains a fork or a chain whose vertex is in \\(B\\)"
+  },
+  {
+    "objectID": "unit2-lect7.html#dag-nomenclature-6",
+    "href": "unit2-lect7.html#dag-nomenclature-6",
+    "title": "Directed Acyclic Graphs (continued)",
+    "section": "DAG nomenclature",
+    "text": "DAG nomenclature\n\nTwo node(-sets) \\(A\\) and \\(Y\\) in a DAG are said to be d-separated or blocked by a set of nodes \\(B\\) if and only if all paths between \\(A\\) and \\(Y\\) in are d-separated by \\(B\\). Nodes that are not D-separated given \\(B\\) are said to be unblocked or d-connected given \\(B\\).\n\nWe denote such d-separation by \\(A \\perp Y \\mid B\\)."
+  },
+  {
+    "objectID": "unit2-lect7.html#statistical-dags",
+    "href": "unit2-lect7.html#statistical-dags",
+    "title": "Directed Acyclic Graphs (continued)",
+    "section": "Statistical DAGs",
+    "text": "Statistical DAGs\n\nNow we have a notion of DAGs as an NPSEM\nWe have learned a set of descriptive features of DAGs\n\nparents, forks, chains, colliders, paths, backdoor paths, d-separated paths, d-separated nodes\n\nNow we will establish a DAG as a type of statistical model and connect it to NPSEMs"
+  },
+  {
+    "objectID": "unit2-lect7.html#statistical-dags-1",
+    "href": "unit2-lect7.html#statistical-dags-1",
+    "title": "Directed Acyclic Graphs (continued)",
+    "section": "Statistical DAGs",
+    "text": "Statistical DAGs\nRecall our understanding of a statistical model: a collection of laws(or joint distributions) \\(P\\), often defined by a set of conditions that the laws must satisfy:\n\ne.g. exchangeability, positivity, consistency\n\n\\(Y^{a} \\perp A \\mid L\\) for all \\(a\\)\n\\(P(A=a \\mid L=l)&gt;0\\) for all \\(a\\), \\(l\\)\n\\(P(Y^a=Y \\mid A=a)=1\\) for all \\(a\\)"
+  },
+  {
+    "objectID": "unit2-lect7.html#statistical-dags-2",
+    "href": "unit2-lect7.html#statistical-dags-2",
+    "title": "Directed Acyclic Graphs (continued)",
+    "section": "Statistical DAGs",
+    "text": "Statistical DAGs\nConsider a DAG with nodes \\(V = (V_1, \\dots, V_m)\\):\n\nA Bayesian Network with respect to a DAG with nodes \\(V = (V_1, \\dots, V_m)\\) is a statistical model for \\(V\\) specifying that the law of \\(V\\) belongs to the collection of laws satisfying the Markov factorisation \\[\\begin{align*}\n    p(v) = \\prod_{j=1}^m p(v_j \\mid pa_j).\n\\end{align*}\\]"
+  },
+  {
+    "objectID": "unit2-lect7.html#statistical-dags-3",
+    "href": "unit2-lect7.html#statistical-dags-3",
+    "title": "Directed Acyclic Graphs (continued)",
+    "section": "Statistical DAGs",
+    "text": "Statistical DAGs\nExamples"
+  },
+  {
+    "objectID": "unit2-lect7.html#statistical-dags-4",
+    "href": "unit2-lect7.html#statistical-dags-4",
+    "title": "Directed Acyclic Graphs (continued)",
+    "section": "Statistical DAGs",
+    "text": "Statistical DAGs\nSecond most-important result!\n\nSuppose DAG represents a Bayesian network. Then the d-separation \\(V_i \\perp V_k \\mid Z\\) implies the independence \\(V_i \\perp V_k \\mid Z\\) for any law \\(P\\) in the Bayesian network."
+  },
+  {
+    "objectID": "unit2-lect7.html#statistical-dags-5",
+    "href": "unit2-lect7.html#statistical-dags-5",
+    "title": "Directed Acyclic Graphs (continued)",
+    "section": "Statistical DAGs",
+    "text": "Statistical DAGs\nExamples"
+  },
+  {
+    "objectID": "unit2-lect7.html#statistical-dags-6",
+    "href": "unit2-lect7.html#statistical-dags-6",
+    "title": "Directed Acyclic Graphs (continued)",
+    "section": "Statistical DAGs",
+    "text": "Statistical DAGs\nTHE most important result:\n\nConsider a DAG representing an NPSEM-IE. Data generated from that NPSEM-IE follows a law \\(P\\) satisfying the conditions of the Bayesian network represented by that DAG.\n\nTake-home: NPSEM-IEs induce statistical independences that can be represented by the d-separations on the DAG."
+  },
+  {
+    "objectID": "unit2-lect7.html#using-dags-to-infer-causation",
+    "href": "unit2-lect7.html#using-dags-to-infer-causation",
+    "title": "Directed Acyclic Graphs (continued)",
+    "section": "Using DAGs to infer causation",
+    "text": "Using DAGs to infer causation\nRules of thumb:\n\nOpen directed paths represent causal associations\nOpen non-directed paths represent non-causal assocations"
+  },
+  {
+    "objectID": "unit2-lect7.html#revisiting-examples",
+    "href": "unit2-lect7.html#revisiting-examples",
+    "title": "Directed Acyclic Graphs (continued)",
+    "section": "Revisiting examples",
+    "text": "Revisiting examples\nDoes the inverse association between race and death penalty sentencing in murder cases reflect reverse racism?\n\nSocial stratification causes causes defendant race and victim race to be correlated\nvictim race influences sentencing decisions\nWhy does controlling for victim race eliminate bias?"
+  },
+  {
+    "objectID": "unit2-lect7.html#revisiting-examples-1",
+    "href": "unit2-lect7.html#revisiting-examples-1",
+    "title": "Directed Acyclic Graphs (continued)",
+    "section": "Revisiting examples",
+    "text": "Revisiting examples\nDoes the positive association between cholecystic disease and diabetes reflect a causal effect of excess bile on diabetes incidence?\n\nCholecystic disease causes hospitalization\nDiabetes causes hospitalization\nWhy does controlling for hospitalization induce bias?"
+  },
+  {
+    "objectID": "unit2-lect7.html#revisiting-examples-2",
+    "href": "unit2-lect7.html#revisiting-examples-2",
+    "title": "Directed Acyclic Graphs (continued)",
+    "section": "Revisiting examples",
+    "text": "Revisiting examples\nDoes the absence of association between hormone replacement therapy (HRT) and endometrial cancer detection after adjusting for uterine bleeding reflect the absence of a causal effect of HRT on endometrial cancer?\n\nHRT causes uterine bleeding\nEndometrial cancer causes uterine bleeding\nWhy does controlling for uterine bleeding induce bias?"
+  },
+  {
+    "objectID": "unit2-lect7.html#revisiting-examples-3",
+    "href": "unit2-lect7.html#revisiting-examples-3",
+    "title": "Directed Acyclic Graphs (continued)",
+    "section": "Revisiting examples",
+    "text": "Revisiting examples\nDoes the association between SSRI use and lung cancer after adjusting for coronary artery disease history reflect a causal effect of SSRI on lung cancer?\n\nDepression causes SSRI use and coronary artery disease\nSmoking causes coronary artery disease and lung cancer\nWhy does controlling for coronary artery disease induce bias?"
+  },
+  {
+    "objectID": "unit2-lect7.html#using-dags-to-infer-causation-1",
+    "href": "unit2-lect7.html#using-dags-to-infer-causation-1",
+    "title": "Directed Acyclic Graphs (continued)",
+    "section": "Using DAGs to infer causation",
+    "text": "Using DAGs to infer causation\nThe backdoor theorem:\n\nConsider a DAG representing an NPSEM-IE.\nDivide the nodes in the DAG into treatment \\(A\\), outcome \\(Y\\), covariates \\(L\\) and the remaining variables (possibly unmeasured).\nSuppose there are no paths from \\(A\\) into \\(L\\).\nSuppose \\(L\\) blocks all backdoor paths from \\(A\\) to \\(Y\\).\nSuppose positivity holds.\nThen, \\[\\begin{align*}\nP ( Y^a = y, L = l) = P (Y = y \\mid A=a, L=l) P(L = l)   \n\\end{align*}\\]"
+  }
+]
